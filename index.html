@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading the Heat: A Digital Project Exhibit</title>
+<meta name="claude:search" content="A student portfolio exhibit for a making course (SI 435). It documents Arduino, breadboard circuits and 3D printing skills, and a prototype heat-diagnostic sensor device for urban heat islands. Includes photos, serial monitor readings and a reflection on setbacks and triumphs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bg:#ecebe6;--ink:#1d1c1a;--mute:#5d5a54;--line:#c9c6bd;--panel:#f7f6f2;--hot:#c8321f;--cool:#2c5f8a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--ink:#ecebe6;--mute:#a7a49c;--line:#3a3935;--panel:#222120;--hot:#ff7a5f;--cool:#7db3de}}
+:root[data-theme="dark"]{--bg:#171716;--ink:#ecebe6;--mute:#a7a49c;--line:#3a3935;--panel:#222120;--hot:#ff7a5f;--cool:#7db3de}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header{padding:64px 0 36px}
+h1{font:800 clamp(2.4rem,7vw,4.2rem)/1.02 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 18px;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:1.1rem;max-width:34em;margin:0}
+.strip{height:14px;background:linear-gradient(90deg,#2c5f8a,#6fa3a0,#e6d36a,#e8892f,#c8321f);margin:34px 0 0;border-radius:2px}
+.strip+p{font-size:.85rem;color:var(--mute);margin:6px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{font:700 .95rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--hot);outline:none;text-decoration:underline}
+section{padding:56px 0 8px}
+h2{font:800 2rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 20px;letter-spacing:-.01em}
+h3{font:700 1.15rem "Bricolage Grotesque",system-ui,sans-serif;margin:30px 0 6px;color:var(--hot)}
+p{margin:0 0 1.1em}
+figure{margin:26px 0;background:var(--panel);border:1px solid var(--line);padding:10px}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;max-height:560px}
+figcaption{font-size:.9rem;color:var(--mute);padding:8px 4px 2px;line-height:1.45}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair figure{margin:26px 0}
+@media(max-width:640px){.pair{grid-template-columns:1fr}}
+.cmp{width:100%;border-collapse:collapse;font-size:.95rem;margin:10px 0 24px}
+.cmp th,.cmp td{text-align:left;border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+.cmp th{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.tablewrap{overflow-x:auto}
+.callout{border-left:4px solid var(--hot);padding:4px 0 4px 18px;margin:26px 0;font-size:1.05rem}
+footer{padding:60px 0 70px;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<!-- EDIT ME: all text is plain HTML below. Images live in the images/ folder. -->
+<header><div class="wrap">
+<h1>Reading the heat, one surface at a time</h1>
+<p class="sub">A digital exhibit for SI 435 Making: Arduino and 3D-printing skills, applied to a field device that measures why some city blocks hold onto heat.</p>
+<div class="strip" role="img" aria-label="Cool to hot colour gradient"></div>
+<p>Cool to hot, the range this project tries to explain.</p>
+</div></header>
+<nav><div class="wrap"><a href="#skills">Making skills</a><a href="#project">Problem-based project</a><a href="#reflection">Critical reflection</a></div></nav>
+<main class="wrap">
+
+<section id="skills">
+<h2>Making skills</h2>
+<p>Most labs this semester used the SparkFun Inventor’s Kit, with microcontrollers and Arduino code, so building my final project on the same foundation felt like a natural next step. Two skills carried straight into it: circuits and 3D printing.</p>
+<h3>Circuits and microcontrollers</h3>
+<p>In Week 3 we worked with light. It was my first time using a breadboard and microcontroller, and I struggled with the tiny parts, telling similar resistors apart, and keeping wires from tangling. Once everything was in the right place, seeing the circuit work immediately was deeply rewarding. I was fascinated that such small, simple parts could become a color-changing nightlight, because I had never tinkered with this kind of tool before.</p>
+<p>I used that lab directly in my final project. The photoresistor in my device records the light level at a site, which matters when tracking heat absorption, since urban heat comes from the sun.</p>
+<figure><img src="images/light-lab-circuit.jpg" alt="Breadboard with three push buttons, a photoresistor and a RedBoard"><figcaption>An early version of the project circuit: three push buttons, a photoresistor with its resistor, and the RedBoard, built on the foundations of the Light lab.</figcaption></figure>
+<h3>3D printing and CAD</h3>
+<p>To prepare for the 3D printing lesson, I looked for public designs and found a succulent-shaped fruit fly trap. I was excited about what I could make myself. Even after a thorough demonstration, I was nervous about my first print, because a mistake on such an expensive machine felt daunting. It went smoothly and the succulent came out perfectly.</p>
+<p>For my project I planned two printed tiles, one black and one white, as controls for comparing materials, plus a case to hide the circuit board. I started in TinkerCAD but found Claude with OpenSCAD easier for more involved designs like the case. After printing the black tile, my SimplyPrint account stopped accepting jobs even though I had plenty of balance left, so I had to drop the rest of the printed parts.</p>
+<figure><img src="images/black-tile-sensor.jpg" alt="Black 3D-printed tile with a temperature sensor on top, next to the breadboard and laptop"><figcaption>The black reference tile I modeled and printed, with the surface temperature sensor resting on it.</figcaption></figure>
+</section>
+
+<section id="project">
+<h2>Problem-based project: a field diagnostic for urban heat</h2>
+<h3>The problem</h3>
+<p>Extreme heat is the deadliest weather hazard in the U.S., and it does not hit everyone equally. A study of 108 U.S. cities found that formerly redlined neighborhoods, historically home to working-class Black and immigrant families, are hotter than non-redlined neighborhoods in 94% of those cities, by an average of about 5°F. Decades of disinvestment left these areas with more heat-absorbing asphalt and concrete and far less tree cover. Residents face higher health risks and higher utility bills, yet they rarely have accessible tools to document what is happening on their own blocks.</p>
+<p>Satellite imagery is great at showing <em>where</em> a city is hot. It misses <em>why</em> a specific spot, like a concrete bus stop or an unshaded courtyard, holds onto heat. To push for change with planners or developers, community members need site-specific evidence that pairs environmental readings with the surface causing them.</p>
+<div class="callout">My goal: a portable, low-cost field device that records surface temperature, air temperature, humidity and light level in one place.</div>
+<h3>The design</h3>
+<p>I sketched a handheld unit that sits flat against different ground materials while keeping its electronics organized. A SparkFun RedBoard connects to three sensors: a surface temperature sensor, a combined humidity and air temperature sensor (DHT11), and a photoresistor to capture sun versus shade. Three buttons log a reading, switch between site and tile mode, and mark sun or shade. Black and white 3D-printed tiles act as baseline controls for comparing other materials.</p>
+<div class="tablewrap"><table class="cmp"><thead><tr><th>Component</th><th>What it measures</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Surface temperature sensor</td><td>Temperature of the ground material</td><td>Shows how much heat asphalt, concrete or grass is holding</td></tr>
+<tr><td>DHT11</td><td>Air temperature and humidity</td><td>Separates surface heat from the air people actually breathe</td></tr>
+<tr><td>Photoresistor</td><td>Light level</td><td>Records sun exposure versus shade</td></tr>
+<tr><td>Three push buttons</td><td>Log, mode, sun/shade</td><td>Lets a user tag each reading in the field</td></tr>
+<tr><td>Black and white tiles</td><td>Reference surfaces</td><td>Give every site a common baseline</td></tr></tbody></table></div>
+<h3>Building and debugging</h3>
+<p>To avoid being overwhelmed, I wired and tested one sensor at a time and used the serial monitor to sanity check every number. That habit paid off right away.</p>
+<div class="pair">
+<figure><img src="images/serial-wrong-readings.jpg" alt="Serial monitor showing surface temperatures near 200 degrees Celsius and dashes for air and humidity"><figcaption>First full run: surface readings of roughly 180–215 °C, and dashes where air temperature and humidity should be. Both were clearly wrong.</figcaption></figure>
+<figure><img src="images/dht11-isolated.jpg" alt="Hand holding a DHT11 sensor with the serial monitor showing 23 degrees C and 26 percent humidity"><figcaption>Testing the DHT11 on its own with a minimal sketch until it returned sensible air temperature and humidity.</figcaption></figure>
+</div>
+<p>The first full run showed impossible surface temperatures and no air or humidity data. I isolated each sensor with a short test sketch. The DHT11 worked once tested alone (about 23 °C and 26–28% humidity), and I replaced the original surface sensor with a digital DS18B20 probe, which gave stable readings near room temperature.</p>
+<div class="pair">
+<figure><img src="images/ds18b20-test.jpg" alt="DS18B20 temperature sensor wired to the RedBoard with the serial monitor printing 23.5"><figcaption>Isolating the DS18B20 surface sensor: steady readings around 23.5 °C.</figcaption></figure>
+<figure><img src="images/dht11-test.jpg" alt="Hand holding the DHT11 humidity sensor while the serial monitor prints air temperature and humidity"><figcaption>Verifying the DHT11’s air and humidity output before merging it back into the main sketch.</figcaption></figure>
+</div>
+<h3>The working prototype</h3>
+<p>With every sensor working, I combined them in one Arduino sketch that streams a labeled line each second, such as site or black tile, sun or shade, surface temperature, air temperature, humidity and light.</p>
+<figure><img src="images/serial-final-output.jpg" alt="Serial monitor showing BLACK_TILE SHADE lines with surface 24.5 C, air 23.6 C, humidity 29 percent and light values"><figcaption>Live output with the black tile in shade: surface 24.5 °C, air 23.6 °C, humidity 29%, light around 780–820. All four metrics now report together.</figcaption></figure>
+<figure><img src="images/prototype-full.jpg" alt="Full prototype with all sensors wired on the breadboard and the serial monitor open on a laptop"><figcaption>The full multi-sensor prototype wired to the laptop for live data recording.</figcaption></figure>
+<h3>Design changes and what is next</h3>
+<p>I got the multi-sensor circuit wired, coded and recording live data, and I printed the black reference tile. Plans that changed:</p>
+<ul>
+<li><strong>White tile, vented sun shield, ruler post and full case:</strong> cut after my printing account stopped working.</li>
+<li><strong>LCD display:</strong> replaced by logging to the connected computer, which keeps the device more compact.</li>
+</ul>
+<p>The prototype still sits on a breadboard without an enclosure, but it taught me to turn a real community problem into working hardware and code. Getting three sensors to communicate with one microcontroller was a big step up from my lab exercises. With two more weeks, I would finish the CAD enclosure so the device can leave the lab, print the white tile and sun shield, calibrate the surface sensor with an ice-water test, and take first readings on asphalt, concrete and grass.</p>
+</section>
+
+<section id="reflection">
+<h2>Critical reflection</h2>
+<p>This course developed hard skills like Arduino and 3D printing, but also resilience and problem-solving. Those only come from a mix of setbacks and triumphs.</p>
+<h3>Setback: the robot that would not turn</h3>
+<p>In the Robot lab, my robot would not turn the way I wanted even after I triple-checked my setup. I had not changed the starter code, and the motor worked on its own when disconnected from the axle. I ran out of class time before diagnosing it. When I added the distance sensor and let the robot roam like a Roomba, it bumped into table legs, which I traced to the faulty turning rather than the sensing. I did not fully fix it, but I took away a method: test each part individually to pinpoint the fault, ask others and troubleshoot together, and keep going if the work can continue despite the problem. Seeing the robot navigate on its own, imperfectly, was still satisfying.</p>
+<p>I applied that method in my final project. When my surface sensor reported 200 °C and my humidity sensor reported nothing, I did not rewire everything. I tested each sensor alone, found the bad part, swapped it, and had clean data within a session. The robot lab taught me how, and the final project showed I could do it.</p>
+<h3>Triumph: making music in the Sound lab</h3>
+<p>I was surprised by how simple electronic music is to make. I learned how current drives the buzzer and how frequency and current control pitch and volume. After finishing circuit 2B as instructed, I tried to play the riff from “Sweet Child O’ Mine.” I probably did not get the frequencies right, and it turns out adjusting pitches is easy while making them sound right is hard. Still, I count it as a triumph: after following the guidebook, I was excited to go beyond it and use the components to make something connected to my own interests. That curiosity is what I hope to bring to a team: finish the assignment, then ask what else it could do.</p>
+</section>
+</main>
+<footer><div class="wrap">SI 435 Making · Final Project Digital Exhibit</div></footer>
+</body>
+</html>
